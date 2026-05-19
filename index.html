@@ -31,6 +31,7 @@ th{background:#f0f3f6;font-weight:600}
 
 <div class="card">
 <h2>Port Storage</h2>
+
 <div class="row">
 <label>Port
   <select id="port">
@@ -38,6 +39,7 @@ th{background:#f0f3f6;font-weight:600}
     <option>Gdynia</option>
   </select>
 </label>
+
 <label>Container Type
   <select id="type">
     <option>20 DV/OT/FL/RF</option>
@@ -45,25 +47,38 @@ th{background:#f0f3f6;font-weight:600}
   </select>
 </label>
 </div>
+
 <div class="row">
-<label>Discharge date<input type="date" id="discharge"></label>
-<label>Pick-up date<input type="date" id="pickup"></label>
+<label>Discharge date
+  <input type="date" id="discharge">
+</label>
+
+<label>Pick-up date
+  <input type="date" id="pickup">
+</label>
 </div>
-<label class="inline"><input type="checkbox" id="imo"> Dangerous cargo (IMO)</label>
+
+<label class="inline">
+  <input type="checkbox" id="imo">
+  Dangerous cargo (IMO)
+</label>
+
 <button onclick="calcStorage()">Calculate Storage</button>
 
 <div class="result" id="result"></div>
+
 <div id="summary" class="summary" style="display:none"></div>
+
 <table id="table" style="display:none">
 <thead>
-  <tr>
-    <th>Period</th>
-    <th class="date-col">From</th>
-    <th class="date-col">To</th>
-    <th>Days</th>
-    <th>Rate €</th>
-    <th>Amount €</th>
-  </tr>
+<tr>
+  <th>Period</th>
+  <th class="date-col">From</th>
+  <th class="date-col">To</th>
+  <th>Days</th>
+  <th>Rate €</th>
+  <th>Amount €</th>
+</tr>
 </thead>
 <tbody></tbody>
 </table>
@@ -72,24 +87,33 @@ th{background:#f0f3f6;font-weight:600}
 <div class="card">
 <h2>REEFER COOLING IMPORT</h2>
 <p class="subtitle">3 free days then 65 €/day</p>
+
 <div class="row">
-<label>Discharge date<input type="date" id="rc_discharge"></label>
-<label>Pick-up date<input type="date" id="rc_pickup"></label>
+<label>Discharge date
+  <input type="date" id="rc_discharge">
+</label>
+
+<label>Pick-up date
+  <input type="date" id="rc_pickup">
+</label>
 </div>
+
 <button onclick="calcReefer()">Calculate Reefer</button>
 
 <div class="result" id="rc_result"></div>
+
 <div id="rc_summary" class="summary" style="display:none"></div>
+
 <table id="rc_table" style="display:none">
 <thead>
-  <tr>
-    <th>Period</th>
-    <th class="date-col">From</th>
-    <th class="date-col">To</th>
-    <th>Days</th>
-    <th>Rate €</th>
-    <th>Amount €</th>
-  </tr>
+<tr>
+  <th>Period</th>
+  <th class="date-col">From</th>
+  <th class="date-col">To</th>
+  <th>Days</th>
+  <th>Rate €</th>
+  <th>Amount €</th>
+</tr>
 </thead>
 <tbody></tbody>
 </table>
@@ -98,17 +122,22 @@ th{background:#f0f3f6;font-weight:600}
 </div>
 
 <script>
+
 function formatDate(date) {
   if (!date || isNaN(date)) return "—";
+
   const d = date.getDate().toString().padStart(2,'0');
   const m = (date.getMonth()+1).toString().padStart(2,'0');
   const y = date.getFullYear();
+
   return `${d}.${m}.${y}`;
 }
 
 function daysBetween(start, end) {
   if (!start || !end) return 0;
+
   const diff = end - start;
+
   return Math.max(0, Math.floor(diff / (1000*60*60*24)) + 1);
 }
 
@@ -119,11 +148,12 @@ function addDays(date, days) {
 }
 
 function calcStorage() {
-  const port   = document.getElementById('port').value;
-  const type   = document.getElementById('type').value;
-  const dStr   = document.getElementById('discharge').value;
-  const pStr   = document.getElementById('pickup').value;
-  const imo    = document.getElementById('imo').checked;
+
+  const port = document.getElementById('port').value;
+  const type = document.getElementById('type').value;
+  const dStr = document.getElementById('discharge').value;
+  const pStr = document.getElementById('pickup').value;
+  const imo  = document.getElementById('imo').checked;
 
   if (!dStr || !pStr) {
     alert("Please select both Discharge and Pick-up dates.");
@@ -141,17 +171,29 @@ function calcStorage() {
   const totalDays = daysBetween(discharge, pickup);
 
   const tariffs = {
+
     Gdansk: {
-      "20 DV/OT/FL/RF":     [[7,0], [7,8.5], [16,17], [30,25], [30,50], [9999,90]],
-      "40 DV/HC/OT/FL/RF/HCRF": [[7,0], [7,17], [16,34], [30,50], [30,100], [9999,180]]
+      "20 DV/OT/FL/RF":
+        [[7,0], [7,8.5], [16,17], [30,25], [30,50], [9999,90]],
+
+      "40 DV/HC/OT/FL/RF/HCRF":
+        [[7,0], [7,17], [16,34], [30,50], [30,100], [9999,180]]
     },
+
     Gdynia: {
-      "20 DV/OT/FL/RF":     [[10,0], [4,8], [16,10.5], [30,21], [30,37], [9999,74]],
-      "40 DV/HC/OT/FL/RF/HCRF": [[10,0], [4,16], [16,21], [30,42], [30,74], [9999,148]]
+
+      "20 DV/OT/FL/RF": imo
+        ? [[7,0], [7,8], [16,10.5], [30,21], [30,37], [9999,74]]
+        : [[10,0], [4,8], [16,10.5], [30,21], [30,37], [9999,74]],
+
+      "40 DV/HC/OT/FL/RF/HCRF": imo
+        ? [[7,0], [7,16], [16,21], [30,42], [30,74], [9999,148]]
+        : [[10,0], [4,16], [16,21], [30,42], [30,74], [9999,148]]
     }
   };
 
   const arr = tariffs[port][type];
+
   if (!arr) {
     alert("Tariff not found for selected port and type.");
     return;
@@ -167,20 +209,27 @@ function calcStorage() {
 
   let summaryHTML = `
     Total period: <b>${totalDays} days</b><br>
-    Discharge: <b>${formatDate(discharge)}</b> — Pick-up: <b>${formatDate(pickup)}</b>
+    Discharge: <b>${formatDate(discharge)}</b> —
+    Pick-up: <b>${formatDate(pickup)}</b>
   `;
 
   for (let [limit, baseRate] of arr) {
+
     if (remaining <= 0) break;
 
     const rate = imo ? baseRate * 2 : baseRate;
+
     const daysInPeriod = Math.min(limit, remaining);
 
     const from = new Date(currentDate);
     const to   = addDays(currentDate, daysInPeriod - 1);
 
     const amount = daysInPeriod * rate;
-    const periodLabel = (baseRate === 0) ? "Free period" : `Period ${periodNum}`;
+
+    const periodLabel =
+      (baseRate === 0)
+      ? "Free period"
+      : `Period ${periodNum}`;
 
     tbody.innerHTML += `
       <tr>
@@ -194,17 +243,25 @@ function calcStorage() {
 
     total += amount;
     remaining -= daysInPeriod;
+
     currentDate = addDays(currentDate, daysInPeriod);
-    if (baseRate > 0) periodNum++;
+
+    if (baseRate > 0) {
+      periodNum++;
+    }
   }
 
-  document.getElementById('result').innerText = `TOTAL: ${total.toFixed(2)} € (${totalDays} days)`;
+  document.getElementById('result').innerText =
+    `TOTAL: ${total.toFixed(2)} € (${totalDays} days)`;
+
   document.getElementById('summary').innerHTML = summaryHTML;
   document.getElementById('summary').style.display = 'block';
+
   document.getElementById('table').style.display = 'table';
 }
 
 function calcReefer() {
+
   const dStr = document.getElementById('rc_discharge').value;
   const pStr = document.getElementById('rc_pickup').value;
 
@@ -222,18 +279,19 @@ function calcReefer() {
   }
 
   const totalDays = daysBetween(discharge, pickup);
-  const freeDays  = 3;
-  const rate      = 65;
-  const paidDays  = Math.max(0, totalDays - freeDays);
-  const total     = paidDays * rate;
+
+  const freeDays = 3;
+  const rate = 65;
+
+  const paidDays = Math.max(0, totalDays - freeDays);
+  const total = paidDays * rate;
 
   const tbody = document.querySelector('#rc_table tbody');
   tbody.innerHTML = '';
 
-  let currentDate = new Date(discharge);
+  const freeEnd =
+    addDays(discharge, Math.min(freeDays, totalDays) - 1);
 
-  // Free period
-  const freeEnd = addDays(discharge, Math.min(freeDays, totalDays) - 1);
   tbody.innerHTML += `
     <tr>
       <td>Free period</td>
@@ -244,10 +302,11 @@ function calcReefer() {
       <td>0.00</td>
     </tr>`;
 
-  // Paid period
   if (paidDays > 0) {
+
     const paidStart = addDays(discharge, freeDays);
     const paidEnd   = new Date(pickup);
+
     tbody.innerHTML += `
       <tr>
         <td>After free time</td>
@@ -259,14 +318,19 @@ function calcReefer() {
       </tr>`;
   }
 
-  document.getElementById('rc_result').innerText = `TOTAL: ${total.toFixed(2)} €`;
+  document.getElementById('rc_result').innerText =
+    `TOTAL: ${total.toFixed(2)} €`;
+
   document.getElementById('rc_summary').innerHTML = `
     Total period: <b>${totalDays} days</b><br>
-    Discharge: <b>${formatDate(discharge)}</b> — Pick-up: <b>${formatDate(pickup)}</b>
+    Discharge: <b>${formatDate(discharge)}</b> —
+    Pick-up: <b>${formatDate(pickup)}</b>
   `;
+
   document.getElementById('rc_summary').style.display = 'block';
   document.getElementById('rc_table').style.display = 'table';
 }
+
 </script>
 </body>
 </html>
