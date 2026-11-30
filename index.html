@@ -4,425 +4,195 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Container Storage Calculator</title>
-
 <style>
-body{
-  font-family:Arial,Helvetica,sans-serif;
-  background:#f4f6f8;
-  margin:0;
-  padding:30px;
-  color:#222
-}
-
-.container{
-  max-width:950px;
-  margin:auto
-}
-
-h1{
-  text-align:center;
-  margin-bottom:25px
-}
-
-.card{
-  background:#fff;
-  border-radius:14px;
-  padding:20px;
-  margin-bottom:25px;
-  box-shadow:0 6px 16px rgba(0,0,0,0.08)
-}
-
-.row{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:15px;
-  margin-bottom:12px
-}
-
-label{
-  display:flex;
-  flex-direction:column;
-  font-size:14px;
-  font-weight:600
-}
-
-.inline{
-  flex-direction:row;
-  align-items:center;
-  gap:8px;
-  font-weight:600
-}
-
-.inline input{
-  margin:0
-}
-
-input,select{
-  margin-top:5px;
-  padding:10px;
-  border-radius:8px;
-  border:1px solid #ccd2d8;
-  font-size:14px
-}
-
-button{
-  width:100%;
-  padding:12px;
-  background:#2d6cdf;
-  color:white;
-  border:none;
-  border-radius:10px;
-  font-size:15px;
-  font-weight:bold;
-  cursor:pointer;
-  margin-top:10px
-}
-
-button:hover{
-  background:#1f4fa3
-}
-
-table{
-  width:100%;
-  border-collapse:collapse;
-  margin-top:15px
-}
-
-th,td{
-  border:1px solid #e3e7eb;
-  padding:10px;
-  text-align:center
-}
-
-th{
-  background:#f0f3f6;
-  font-weight:600
-}
-
-.result{
-  font-size:20px;
-  font-weight:bold;
-  text-align:center;
-  margin:16px 0;
-  color:#d32f2f
-}
-
-.subtitle{
-  text-align:center;
-  color:#666;
-  margin-bottom:15px
-}
-
-.summary{
-  font-size:15px;
-  line-height:1.5;
-  margin:12px 0;
-  padding:10px;
-  background:#f8f9fa;
-  border-left:4px solid #2d6cdf
-}
-
-.date-col{
-  width:110px
-}
-
-@media(max-width:650px){
-  .row{
-    grid-template-columns:1fr
-  }
-
-  body{
-    padding:15px
-  }
-}
+body{font-family:Arial,Helvetica,sans-serif;background:#f4f6f8;margin:0;padding:30px;color:#222}
+.container{max-width:950px;margin:auto}
+h1{text-align:center;margin-bottom:25px}
+.card{background:#fff;border-radius:14px;padding:20px;margin-bottom:25px;box-shadow:0 6px 16px rgba(0,0,0,0.08)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-bottom:12px}
+label{display:flex;flex-direction:column;font-size:14px;font-weight:600}
+.inline{flex-direction:row;align-items:center;gap:8px;font-weight:600}
+.inline input{margin:0}
+input,select{margin-top:5px;padding:10px;border-radius:8px;border:1px solid #ccd2d8;font-size:14px}
+button{width:100%;padding:12px;background:#2d6cdf;color:white;border:none;border-radius:10px;font-size:15px;font-weight:bold;cursor:pointer;margin-top:10px}
+button:hover{background:#1f4fa3}
+table{width:100%;border-collapse:collapse;margin-top:15px}
+th,td{border:1px solid #e3e7eb;padding:10px;text-align:center}
+th{background:#f0f3f6;font-weight:600}
+.result{font-size:20px;font-weight:bold;text-align:center;margin:16px 0;color:#d32f2f}
+.subtitle{text-align:center;color:#666;margin-bottom:15px}
+.summary{font-size:15px;line-height:1.5;margin:12px 0;padding:10px;background:#f8f9fa;border-left:4px solid #2d6cdf}
+.date-col{width:110px}
+@media(max-width:650px){.row{grid-template-columns:1fr}body{padding:15px}}
 </style>
 </head>
-
 <body>
-
 <div class="container">
-
 <h1>Container Storage Calculator</h1>
 
 <div class="card">
-
 <h2>Port Storage</h2>
-
 <div class="row">
-
-<label>
-Port
-<select id="port">
-<option>Gdansk</option>
-<option>Gdynia</option>
-</select>
+<label>Port
+  <select id="port">
+    <option>Gdansk</option>
+    <option>Gdynia</option>
+  </select>
 </label>
-
-<label>
-Container Type
-<select id="type">
-<option>20 DV/OT/FL/RF</option>
-<option>40 DV/HC/OT/FL/RF/HCRF</option>
-</select>
+<label>Container Type
+  <select id="type">
+    <option>20 DV/OT/FL/RF</option>
+    <option>40 DV/HC/OT/FL/RF/HCRF</option>
+  </select>
 </label>
-
 </div>
-
-
 <div class="row">
-
-<label>
-Discharge date
-<input type="date" id="discharge">
+<label>Discharge date
+  <input type="date" id="discharge">
 </label>
-
-<label>
-Pick-up date
-<input type="date" id="pickup">
+<label>Pick-up date
+  <input type="date" id="pickup">
 </label>
-
 </div>
-
-
 <label class="inline">
-<input type="checkbox" id="imo">
-Dangerous cargo (IMO)
+  <input type="checkbox" id="imo">
+  Dangerous cargo (IMO)
 </label>
-
-
-<button onclick="calcStorage()">
-Calculate Storage
-</button>
-
-
+<button onclick="calcStorage()">Calculate Storage</button>
 <div class="result" id="result"></div>
-
-
-<div
-id="summary"
-class="summary"
-style="display:none">
-</div>
-
-
-<table
-id="table"
-style="display:none">
-
-<thead>
-
-<tr>
-
-<th>Period</th>
-
-<th class="date-col">
-From
-</th>
-
-<th class="date-col">
-To
-</th>
-
-<th>
-Days
-</th>
-
-<th>
-Rate €
-</th>
-
-<th>
-Amount €
-</th>
-
-</tr>
-
-</thead>
-
+<div id="summary" class="summary" style="display:none"></div>
+<table id="table" style="display:none">
+<thead><tr><th>Period</th><th class="date-col">From</th><th class="date-col">To</th><th>Days</th><th>Rate €</th><th>Amount €</th></tr></thead>
 <tbody></tbody>
-
 </table>
-
 </div>
-
-
 
 <div class="card">
-
-<h2>
-REEFER COOLING IMPORT
-</h2>
-
-
-<p
-class="subtitle"
-id="rc_subtitle">
-
-Gdansk: 3 free days, then 80 €/day
-
-</p>
-
-
-
+<h2>REEFER COOLING IMPORT</h2>
+<p class="subtitle" id="rc_subtitle">Gdansk: 3 free days, then 80 €/day</p>
 <div class="row">
-
-<label>
-Port
-
-<select
-id="rc_port"
-onchange="updateReeferSubtitle()">
-
-<option>Gdansk</option>
-<option>Gdynia</option>
-
-</select>
-
+<label>Port
+  <select id="rc_port" onchange="updateReeferSubtitle()">
+    <option>Gdansk</option>
+    <option>Gdynia</option>
+  </select>
 </label>
-
-
-<label>
-Discharge date
-
-<input
-type="date"
-id="rc_discharge">
-
+<label>Discharge date
+  <input type="date" id="rc_discharge">
 </label>
-
 </div>
-
-
-
 <div class="row">
-
-<label>
-Pick-up date
-
-<input
-type="date"
-id="rc_pickup">
-
+<label>Pick-up date
+  <input type="date" id="rc_pickup">
 </label>
-
 </div>
-
-
-
-<button onclick="calcReefer()">
-Calculate Reefer
-</button>
-
-
-<div
-class="result"
-id="rc_result">
-</div>
-
-
-<div
-id="rc_summary"
-class="summary"
-style="display:none">
-</div>
-
-
-
-<table
-id="rc_table"
-style="display:none">
-
-<thead>
-
-<tr>
-
-<th>Period</th>
-
-<th class="date-col">
-From
-</th>
-
-<th class="date-col">
-To
-</th>
-
-<th>
-Days
-</th>
-
-<th>
-Rate €
-</th>
-
-<th>
-Amount €
-</th>
-
-</tr>
-
-</thead>
-
+<button onclick="calcReefer()">Calculate Reefer</button>
+<div class="result" id="rc_result"></div>
+<div id="rc_summary" class="summary" style="display:none"></div>
+<table id="rc_table" style="display:none">
+<thead><tr><th>Period</th><th class="date-col">From</th><th class="date-col">To</th><th>Days</th><th>Rate €</th><th>Amount €</th></tr></thead>
 <tbody></tbody>
-
 </table>
-
 </div>
-
 </div>
-
 
 <script>
-
 function parseLocalDate(value){
-
-  const [y,m,d] =
-    value.split('-').map(Number);
-
-  return new Date(
-    y,
-    m-1,
-    d
-  );
-
+  const [y,m,d]=value.split('-').map(Number);
+  return new Date(y,m-1,d);
 }
-
-
 function formatDate(date){
-
-  if(
-    !date ||
-    isNaN(date)
-  )
-    return "—";
-
-  const d =
-    String(
-      date.getDate()
-    ).padStart(
-      2,
-      '0'
-    );
-
-  const m =
-    String(
-      date.getMonth()+1
-    ).padStart(
-      2,
-      '0'
-    );
-
+  if(!date||isNaN(date))return '—';
+  const d=String(date.getDate()).padStart(2,'0');
+  const m=String(date.getMonth()+1).padStart(2,'0');
   return `${d}.${m}.${date.getFullYear()}`;
+}
+function daysBetween(start,end){
+  const startUTC=Date.UTC(start.getFullYear(),start.getMonth(),start.getDate());
+  const endUTC=Date.UTC(end.getFullYear(),end.getMonth(),end.getDate());
+  return Math.max(0,Math.floor((endUTC-startUTC)/86400000)+1);
+}
+function addDays(date,days){const result=new Date(date);result.setDate(result.getDate()+days);return result;}
 
+const tariffs={
+  Gdansk:{
+    standard:{
+      '20 DV/OT/FL/RF':[[7,0],[7,9],[14,17.5],[28,27],[28,55],[9999,90]],
+      '40 DV/HC/OT/FL/RF/HCRF':[[7,0],[7,18],[14,35],[28,54],[28,110],[9999,180]]
+    }
+  },
+  Gdynia:{
+    standard:{
+      '20 DV/OT/FL/RF':[[10,0],[4,8],[14,10.5],[28,21],[28,37],[9999,74]],
+      '40 DV/HC/OT/FL/RF/HCRF':[[10,0],[4,16],[14,21],[28,42],[28,74],[9999,148]]
+    },
+    imo:{
+      '20 DV/OT/FL/RF':[[7,0],[7,16],[14,21],[28,42],[28,74],[9999,148]],
+      '40 DV/HC/OT/FL/RF/HCRF':[[7,0],[7,32],[14,42],[28,84],[28,148],[9999,296]]
+    }
+  }
+};
+
+function calcStorage(){
+  const port=document.getElementById('port').value;
+  const type=document.getElementById('type').value;
+  const dStr=document.getElementById('discharge').value;
+  const pStr=document.getElementById('pickup').value;
+  const imo=document.getElementById('imo').checked;
+  if(!dStr||!pStr){alert('Please select both Discharge and Pick-up dates.');return;}
+  const discharge=parseLocalDate(dStr),pickup=parseLocalDate(pStr);
+  if(isNaN(discharge)||isNaN(pickup)||pickup<discharge){alert('Pick-up date must be on or after discharge date.');return;}
+  const totalDays=daysBetween(discharge,pickup);
+  let arr;
+  if(port==='Gdynia'&&imo) arr=tariffs.Gdynia.imo[type];
+  else arr=tariffs[port].standard[type];
+  const tbody=document.querySelector('#table tbody');tbody.innerHTML='';
+  let remaining=totalDays,total=0,currentDate=new Date(discharge),periodNum=1;
+  for(const [limit,baseRate] of arr){
+    if(remaining<=0)break;
+    const rate=(port==='Gdansk'&&imo)?baseRate*2:baseRate;
+    const daysInPeriod=Math.min(limit,remaining);
+    const from=new Date(currentDate),to=addDays(currentDate,daysInPeriod-1);
+    const amount=daysInPeriod*rate;
+    const periodLabel=baseRate===0?'Free period':`Period ${periodNum}`;
+    tbody.innerHTML+=`<tr><td>${periodLabel}</td><td>${formatDate(from)}</td><td>${formatDate(to)}</td><td>${daysInPeriod}</td><td>${rate.toFixed(2)}</td><td>${amount.toFixed(2)}</td></tr>`;
+    total+=amount;remaining-=daysInPeriod;currentDate=addDays(currentDate,daysInPeriod);if(baseRate>0)periodNum++;
+  }
+  document.getElementById('result').innerText=`TOTAL: ${total.toFixed(2)} € (${totalDays} days)`;
+  document.getElementById('summary').innerHTML=`Port: <b>${port}</b><br>Container: <b>${type}</b>${imo?' — <b>IMO</b>':''}<br>Total period: <b>${totalDays} days</b><br>Discharge: <b>${formatDate(discharge)}</b> — Pick-up: <b>${formatDate(pickup)}</b>`;
+  document.getElementById('summary').style.display='block';document.getElementById('table').style.display='table';
 }
 
-
-function daysBetween(
-  start,
-  end
-){
-
-  const startUTC =
-    Date.UTC(
-      start.getFullYear(),
-      start.getMonth(),
-      start
+const reeferRates={Gdansk:{freeDays:3,rate:80},Gdynia:{freeDays:3,rate:65}};
+function updateReeferSubtitle(){
+  const port=document.getElementById('rc_port').value;
+  const cfg=reeferRates[port];
+  document.getElementById('rc_subtitle').innerText=`${port}: ${cfg.freeDays} free days, then ${cfg.rate} €/day`;
+}
+function calcReefer(){
+  const port=document.getElementById('rc_port').value;
+  const dStr=document.getElementById('rc_discharge').value;
+  const pStr=document.getElementById('rc_pickup').value;
+  if(!dStr||!pStr){alert('Please select both Discharge and Pick-up dates.');return;}
+  const discharge=parseLocalDate(dStr),pickup=parseLocalDate(pStr);
+  if(isNaN(discharge)||isNaN(pickup)||pickup<discharge){alert('Pick-up date must be on or after discharge date.');return;}
+  const totalDays=daysBetween(discharge,pickup);
+  const {freeDays,rate}=reeferRates[port];
+  const paidDays=Math.max(0,totalDays-freeDays),total=paidDays*rate;
+  const tbody=document.querySelector('#rc_table tbody');tbody.innerHTML='';
+  const actualFreeDays=Math.min(totalDays,freeDays);
+  if(actualFreeDays>0){
+    const freeEnd=addDays(discharge,actualFreeDays-1);
+    tbody.innerHTML+=`<tr><td>Free period</td><td>${formatDate(discharge)}</td><td>${formatDate(freeEnd)}</td><td>${actualFreeDays}</td><td>0.00</td><td>0.00</td></tr>`;
+  }
+  if(paidDays>0){
+    const paidStart=addDays(discharge,freeDays);
+    tbody.innerHTML+=`<tr><td>After free time</td><td>${formatDate(paidStart)}</td><td>${formatDate(pickup)}</td><td>${paidDays}</td><td>${rate.toFixed(2)}</td><td>${total.toFixed(2)}</td></tr>`;
+  }
+  document.getElementById('rc_result').innerText=`TOTAL: ${total.toFixed(2)} €`;
+  document.getElementById('rc_summary').innerHTML=`Port: <b>${port}</b><br>Total period: <b>${totalDays} days</b><br>Discharge: <b>${formatDate(discharge)}</b> — Pick-up: <b>${formatDate(pickup)}</b>`;
+  document.getElementById('rc_summary').style.display='block';document.getElementById('rc_table').style.display='table';
+}
+</script>
+</body>
+</html>
